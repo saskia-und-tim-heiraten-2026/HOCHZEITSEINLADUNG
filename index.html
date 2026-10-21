@@ -297,6 +297,57 @@
   .music-send-btn svg { width: 13px; height: 13px; stroke: rgba(255,255,255,0.65); fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
   .music-note { font-family: 'Cormorant Garamond',serif; font-style: italic; font-size: 11px; color: rgba(255,255,255,0.28); text-align: center; margin-top: 2px; }
 
+  /* FAQ-Seite scrollbar */
+  #page-faq { overflow-y: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  #page-faq::-webkit-scrollbar { display: none; }
+  #page-faq > * { flex-shrink: 0; }
+
+  /* Countdown-Popup */
+  .popup-overlay {
+    position: absolute; inset: 0; z-index: 60;
+    background: rgba(18,26,36,0.72); backdrop-filter: blur(5px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 28px; opacity: 0; pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .popup-overlay.show { opacity: 1; pointer-events: all; }
+  .popup-box {
+    width: 100%; text-align: center; color: #fff;
+    background: linear-gradient(160deg, #3a4d60 0%, #2d3a4a 100%);
+    border: 1px solid rgba(255,255,255,0.22);
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.05), 0 20px 50px rgba(0,0,0,0.45);
+    padding: 24px 22px 20px;
+    transform: translateY(8px); transition: transform 0.4s ease;
+  }
+  .popup-overlay.show .popup-box { transform: translateY(0); }
+  .popup-small {
+    font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 4px;
+    text-transform: uppercase; color: rgba(255,255,255,0.65); margin: 10px 0 6px;
+  }
+  .popup-number {
+    font-family: 'Great Vibes', cursive; font-size: 64px; line-height: 1;
+    color: #fff; margin: 4px 0 0;
+  }
+  .popup-unit {
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 6px;
+    text-transform: uppercase; color: rgba(255,255,255,0.9); margin-bottom: 12px;
+  }
+  .popup-text {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 13px; line-height: 1.55; color: rgba(255,255,255,0.78); margin: 12px 0 16px;
+  }
+  .popup-actions { display: flex; gap: 8px; justify-content: center; }
+  .popup-btn {
+    flex: 1; padding: 9px 10px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.85);
+    font-family: 'Cinzel', serif; font-size: 7.5px; letter-spacing: 2px;
+    text-transform: uppercase; border-radius: 2px;
+    -webkit-tap-highlight-color: transparent; transition: background 0.2s, border-color 0.2s;
+  }
+  .popup-btn:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.5); }
+  .popup-btn.ghost { background: transparent; border-color: rgba(255,255,255,0.18); color: rgba(255,255,255,0.6); }
+
   /* Kontakt Mail-Button */
   .contact-mail-btn {
     display: inline-flex; align-items: center; gap: 7px;
@@ -573,6 +624,14 @@
           <div class="faq-a">Unsere Planung orientiert sich an den Personen, die namentlich auf dem Umschlag der Einladung genannt sind. Solltet ihr darüber hinaus gerne eine weitere Person mitbringen wollen oder euch unsicher sein, sprecht uns bitte einfach an. Wir schauen dann gemeinsam, was möglich ist.</div>
         </div>
         <div class="faq-item">
+          <div class="faq-q">Darf ich Fotos machen?<svg class="faq-arrow" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3"/></svg></div>
+          <div class="faq-a">Während der standesamtlichen Trauung bitten wir euch, die Handys wegzustecken und den Moment einfach zu genießen – eine professionelle Fotografin hält alles für uns fest. Im Laufe des Abends dürft ihr dann nach Herzenslust fotografieren. Dafür stellen wir auch eigene Kameras bereit, die ihr gerne nutzen könnt.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Gibt es ein Limit bei Essen und Getränken?<svg class="faq-arrow" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3"/></svg></div>
+          <div class="faq-a">Nein, ganz im Gegenteil: Essen und Getränke sind den ganzen Abend inklusive. Ihr müsst euch keine Gedanken machen und könnt bestellen, worauf ihr Lust habt – ihr seid unsere Gäste und sollt euch rundum wohlfühlen.</div>
+        </div>
+        <div class="faq-item">
           <div class="faq-q">Wünsche &amp; Geschenke?<svg class="faq-arrow" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3"/></svg></div>
           <div class="faq-a">Eure Anwesenheit ist uns das Wichtigste! Wer uns dennoch eine Freude machen möchte: Als leidenschaftliche Reisende freuen wir uns über einen Beitrag zur Reisekasse.</div>
         </div>
@@ -604,6 +663,28 @@
     </div>
 
   </div><!-- /pages -->
+
+  <!-- ══ COUNTDOWN-POPUP ══ -->
+  <div class="popup-overlay" id="popup">
+    <div class="popup-box">
+      <div class="ornament">
+        <div class="orn-line"></div><div class="orn-diamond sm"></div>
+        <div class="orn-diamond"></div><div class="orn-diamond sm"></div>
+        <div class="orn-line r"></div>
+      </div>
+      <div class="popup-small" id="popup-pre">Noch</div>
+      <div class="popup-number" id="popup-number">0</div>
+      <div class="popup-unit" id="popup-unit">Tage</div>
+      <div class="divider" style="width:90px;margin:0 auto">
+        <div class="div-line"></div><div class="div-icon"></div><div class="div-line"></div>
+      </div>
+      <div class="popup-text" id="popup-text">bis zu unserem großen Tag!<br>Schaut gerne in die FAQ – wir haben dort ein paar Infos ergänzt, die euch den Abend noch leichter machen.</div>
+      <div class="popup-actions">
+        <button class="popup-btn ghost" onclick="closePopup()">Schließen</button>
+        <button class="popup-btn" onclick="closePopup(true)">Zu den FAQ</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ══ NAVIGATION ══ -->
   <nav class="nav">
@@ -654,6 +735,45 @@
     const body = `Liebe%20Saskia%2C%20lieber%20Tim%2C%0A%0Aich%20h%C3%A4tte%20einen%20Musikwunsch%20f%C3%BCr%20eure%20Hochzeitsfeier%3A%0A%0ASong%3A%20${encodeURIComponent(song || '–')}%0AK%C3%BCnstler%3A%20${encodeURIComponent(artist || '–')}%0A%0ALiebe%20Gr%C3%BC%C3%9Fe`;
     window.location.href = `mailto:saskia.und.tim.heiraten@t-online.de?subject=${subject}&body=${body}`;
   }
+
+  // Countdown-Popup
+  function showCountdownPopup() {
+    const n = new Date();
+    const today = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+    const days = Math.round((Date.UTC(2026, 10, 28) - today) / 86400000);
+    if (days < 0) return; // Hochzeit vorbei: kein Popup
+    const pre = document.getElementById('popup-pre');
+    const num = document.getElementById('popup-number');
+    const unit = document.getElementById('popup-unit');
+    const text = document.getElementById('popup-text');
+    const faqHint = 'Schaut gerne in die FAQ – wir haben dort ein paar Infos ergänzt, die euch den Abend noch leichter machen.';
+    if (days === 0) {
+      pre.textContent = 'Heute';
+      num.textContent = 'ist es soweit!';
+      num.style.fontSize = '40px';
+      unit.style.display = 'none';
+      text.innerHTML = 'Wir freuen uns auf euch.<br>' + faqHint;
+    } else if (days === 1) {
+      pre.textContent = 'Noch';
+      num.textContent = '1';
+      unit.textContent = 'Tag';
+      text.innerHTML = 'bis zu unserem großen Tag!<br>' + faqHint;
+    } else {
+      pre.textContent = 'Noch';
+      num.textContent = days;
+      unit.textContent = 'Tage';
+      text.innerHTML = 'bis zu unserem großen Tag!<br>' + faqHint;
+    }
+    setTimeout(() => document.getElementById('popup').classList.add('show'), 350);
+  }
+  function closePopup(toFaq) {
+    document.getElementById('popup').classList.remove('show');
+    if (toFaq) {
+      const btn = document.querySelector('.nav-btn[data-page="faq"]');
+      if (btn) btn.click();
+    }
+  }
+  showCountdownPopup();
 
   // FAQ Accordion
   document.querySelectorAll('.faq-q').forEach(q => {
